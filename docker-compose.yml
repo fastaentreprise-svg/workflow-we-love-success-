@@ -1,7 +1,8 @@
 services:
   app:
-    image: ghcr.io/activepieces/activepieces:0.94.0
-    container_name: activepieces-app
+    build: .
+    image: automaflow:local
+    container_name: automaflow-app
     restart: unless-stopped
     ports:
       - '8080:80'
@@ -14,9 +15,10 @@ services:
     volumes:
       - ./cache:/usr/src/app/cache
     networks:
-      - activepieces
+      - automaflow
   worker:
-    image: ghcr.io/activepieces/activepieces:0.94.0
+    build: .
+    image: automaflow:local
     restart: unless-stopped
     depends_on:
       - app
@@ -30,10 +32,10 @@ services:
     volumes:
       - ./cache:/usr/src/app/cache
     networks:
-      - activepieces
+      - automaflow
   postgres:
     image: 'pgvector/pgvector:0.8.0-pg14'
-    container_name: postgres
+    container_name: automaflow-postgres
     restart: unless-stopped
     env_file: .env
     environment:
@@ -43,17 +45,17 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - activepieces
+      - automaflow
   redis:
     image: 'redis:7.0.7'
-    container_name: redis
+    container_name: automaflow-redis
     restart: unless-stopped
     volumes:
       - 'redis_data:/data'
     networks:
-      - activepieces
+      - automaflow
 volumes:
   postgres_data:
   redis_data:
 networks:
-  activepieces:
+  automaflow:
