@@ -1,4 +1,24 @@
 
+# 🏭 Automaflow — fork personnalisé (édition locale, 100 % Docker)
+
+Ce dépôt est la plateforme **Automaflow**, dérivée d'Activepieces et exploitée en **local / self-hosted** (pas de cloud) :
+
+- **Marque Automaflow** dans l'interface web (titre + favicon, `packages/web/vite.config.mts`).
+- **Lancement en un clic sur Windows** : double-cliquer sur [`start.bat`](#) à la racine → build de l'image Docker `automaflow:local` puis `docker compose up -d --build` → interface sur <http://localhost:8080>.
+- **`.env`** : copié depuis `.env.example`, secrets générés automatiquement (`AP_ENCRYPTION_KEY`, `AP_JWT_SECRET`, `AP_POSTGRES_PASSWORD`, `AP_API_KEY`), `AP_TELEMETRY_ENABLED=false`. À compléter avant production : `AP_FRONTEND_URL=https://TON-DOMAINE.COM` et le bloc SMTP.
+- **Pièces** : les 749 pièces officielles restent dans `packages/pieces/community` (elles continuent de recevoir les mises à jour du créateur). Vos pièces à vous vont dans `packages/pieces/custom/` — les deux coexistent dans la même application.
+
+### Lancer / arrêter / logs
+
+```bash
+start.bat                      # Windows : build + démarrage (ou : docker compose up -d --build)
+docker compose ps              # état des conteneurs
+docker compose logs -f         # logs
+docker compose down            # arrêt
+```
+
+---
+
 <h1 align="center">
   <a
     target="_blank"

@@ -33,8 +33,8 @@ if not exist .env (
 )
 echo [OK] .env present.
 echo.
-echo Telechargement des images et demarrage des conteneurs...
-docker compose up -d
+echo Build de l'image Automaflow (premier lancement : quelques minutes) puis demarrage...
+docker compose up -d --build
 if errorlevel 1 (
     echo [ERREUR] docker compose up -d a echoue.
     pause
